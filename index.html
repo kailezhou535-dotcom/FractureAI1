@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bone Fracture AI System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>骨折 AI 智能识别系统</h1>
+    <p>Bone Fracture AI Classification · 골절 AI 진단 시스템</p>
+  </div>
+
+  <div class="warning">
+    ⚠️ 本系统仅用于教学演示，不可用于临床诊断
+  </div>
+
+  <div class="main-grid">
+
+    <div class="left-panel">
+      <h2>上传医学影像 / Upload X-ray / 의료 영상 업로드</h2>
+
+      <input type="file" id="imageInput">
+
+      <div class="image-wrapper">
+        <img id="preview" src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="fracture-box">
+          <span>Fracture Lesion Area</span>
+        </div>
+      </div>
+
+      <button onclick="classifyImage()">
+        开始 AI 分析 / Start AI Analysis
+      </button>
+
+      <div class="analysis-box">
+        <h3>病变区域分析 / Lesion Analysis</h3>
+
+        <ul>
+          <li>检测到骨皮质连续性中断</li>
+          <li>AI 检测到明显骨折裂隙</li>
+          <li>周围软组织轻度肿胀</li>
+          <li>存在移位风险，建议进一步 CT 检查</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <h2>AI 分类结果 / AI Classification Results</h2>
+
+      <div id="results"></div>
+
+      <div class="medical-report">
+        <h3>AI 医学解释 / AI Medical Interpretation</h3>
+
+        <p>
+          本系统基于 CNN 深度学习模型与 ONNX Runtime Web 技术，
+          对 X-ray 医学影像进行实时推理分析。
+        </p>
+
+        <p>
+          AI 自动检测骨折病变区域，并通过红色边框进行定位显示。
+        </p>
+
+        <p>
+          当前 AI 结果提示：
+          <strong>Comminuted Fracture（粉碎性骨折）</strong>
+          概率最高。
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
